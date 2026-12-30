@@ -38,21 +38,15 @@ public class VoiceDispatchActivity extends Activity {
             mode = fixed;
         } else {
             String m = intent != null ? intent.getStringExtra(EXTRA_MODE) : null;
-            mode = (m != null && !m.isEmpty()) ? m : "voice";
+            mode = "search".equals(m) ? "search" : "voice";
         }
         launchSpeech();
     }
 
     private void launchSpeech() {
-        String appName = Prefs.getTargetLabel(Prefs.getTargetApp(this));
-        String prompt;
-        if ("search".equals(mode)) {
-            prompt = "🔎 " + appName + " 語音查詢：請說關鍵字…";
-        } else if ("ledger".equals(mode)) {
-            prompt = "💰 錢用不丸 語音記帳：請說品項與金額…";
-        } else {
-            prompt = "🎤 " + appName + " 語音記事：請開始講話…";
-        }
+        String prompt = "search".equals(mode)
+                ? "🔎 錢用不丸 語音查詢：請說關鍵字…"
+                : "🎤 錢用不丸 語音記事：請開始講話…";
 
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
@@ -86,7 +80,7 @@ public class VoiceDispatchActivity extends Activity {
     }
 
     private void openWeb(String spoken) {
-        String url = Prefs.buildUrl(this, mode, spoken);
+        String url = Prefs.buildUrl(mode, spoken);
         Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
         view.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
