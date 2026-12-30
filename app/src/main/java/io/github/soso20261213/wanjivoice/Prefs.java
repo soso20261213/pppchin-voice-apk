@@ -7,6 +7,7 @@ import android.net.Uri;
 public final class Prefs {
     private static final String NAME = "wanji_voice_prefs";
     private static final String KEY_APP = "target_app";
+    private static final String KEY_AUTOSAVE = "auto_save";
 
     public static final String APP_WANJI = "pppchin22";
     public static final String APP_MONEY = "pppchin11";
@@ -23,6 +24,18 @@ public final class Prefs {
         ctx.getSharedPreferences(NAME, Context.MODE_PRIVATE)
                 .edit()
                 .putString(KEY_APP, app)
+                .apply();
+    }
+
+    public static boolean isAutoSave(Context ctx) {
+        return ctx.getSharedPreferences(NAME, Context.MODE_PRIVATE)
+                .getBoolean(KEY_AUTOSAVE, true);
+    }
+
+    public static void setAutoSave(Context ctx, boolean enabled) {
+        ctx.getSharedPreferences(NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(KEY_AUTOSAVE, enabled)
                 .apply();
     }
 
@@ -50,6 +63,9 @@ public final class Prefs {
             b.appendQueryParameter("quick", "voice");
             if (spokenText != null && !spokenText.trim().isEmpty()) {
                 b.appendQueryParameter("text", spokenText.trim());
+                if (isAutoSave(ctx)) {
+                    b.appendQueryParameter("autosave", "1");
+                }
             }
         }
         return b.build().toString();

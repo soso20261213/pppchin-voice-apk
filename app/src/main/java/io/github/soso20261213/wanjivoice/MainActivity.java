@@ -10,6 +10,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -95,6 +96,24 @@ public class MainActivity extends Activity {
             Toast.makeText(this, "已切換為連到「" + Prefs.getTargetLabel(next) + "」", Toast.LENGTH_SHORT).show();
         });
         root.addView(rg);
+        root.addView(spacer(14));
+
+        CheckBox cbAuto = new CheckBox(this);
+        cbAuto.setText("語音記事講完直接自動存檔（不用再按儲存）");
+        cbAuto.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        cbAuto.setTextColor(Color.parseColor("#1F2937"));
+        cbAuto.setChecked(Prefs.isAutoSave(this));
+        GradientDrawable cbBg = new GradientDrawable();
+        cbBg.setColor(Color.WHITE);
+        cbBg.setCornerRadius(dp(14));
+        cbBg.setStroke(dp(1), Color.parseColor("#DCE3DC"));
+        cbAuto.setBackground(cbBg);
+        cbAuto.setPadding(dp(12), dp(14), dp(14), dp(14));
+        cbAuto.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            Prefs.setAutoSave(this, isChecked);
+            Toast.makeText(this, isChecked ? "已開啟：講完自動存檔" : "已關閉：講完先看過再按儲存", Toast.LENGTH_SHORT).show();
+        });
+        root.addView(cbAuto);
 
         TextView tip = new TextView(this);
         tip.setText("\n💡 小提示：\n• 安裝後手機裡已直接多出「🎤 語音記事」和「🔎 語音查詢」兩顆獨立圖示，放到桌面就能一按即講！\n• 也可以在桌面空白處長按 →「小工具」找到「丸記麥克風小工具」，擺放並排大按鈕。");
