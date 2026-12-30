@@ -18,7 +18,8 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="錢用不丸麥克風">
+            android:label="錢用不丸麥克風"
+            android:taskAffinity="io.github.soso20261213.wanjivoice.settings">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -31,7 +32,9 @@
             android:exported="true"
             android:label="💰 語音記帳"
             android:icon="@mipmap/ic_mic_ledger"
+            android:launchMode="singleInstance"
             android:excludeFromRecents="true"
+            android:taskAffinity="io.github.soso20261213.wanjivoice.ledger"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -45,7 +48,9 @@
             android:exported="true"
             android:label="🎤 語音記事"
             android:icon="@mipmap/ic_mic_note"
+            android:launchMode="singleInstance"
             android:excludeFromRecents="true"
+            android:taskAffinity="io.github.soso20261213.wanjivoice.note"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -59,7 +64,9 @@
             android:exported="true"
             android:label="🔎 語音查詢"
             android:icon="@mipmap/ic_mic_search"
+            android:launchMode="singleInstance"
             android:excludeFromRecents="true"
+            android:taskAffinity="io.github.soso20261213.wanjivoice.search"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -67,12 +74,13 @@
             </intent-filter>
         </activity>
 
-        <!-- 語音收音透明橋接 -->
+        <!-- 語音收音透明橋接（給桌面小工具與設定頁按鈕用） -->
         <activity
             android:name=".VoiceDispatchActivity"
             android:exported="true"
+            android:launchMode="singleInstance"
             android:excludeFromRecents="true"
-            android:taskAffinity=""
+            android:taskAffinity="io.github.soso20261213.wanjivoice.dispatch"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <!-- 桌面小工具 Widget：並排大按鈕（記帳 / 記事 / 查詢） -->

@@ -15,11 +15,31 @@ public class VoiceDispatchActivity extends Activity {
     private static final int REQ_SPEECH = 1001;
     private String mode = "voice";
 
+    protected String getFixedMode() {
+        return null;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        String m = getIntent() != null ? getIntent().getStringExtra(EXTRA_MODE) : null;
-        if (m != null && !m.isEmpty()) mode = m;
+        handleIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIntent(intent);
+    }
+
+    private void handleIntent(Intent intent) {
+        String fixed = getFixedMode();
+        if (fixed != null) {
+            mode = fixed;
+        } else {
+            String m = intent != null ? intent.getStringExtra(EXTRA_MODE) : null;
+            mode = (m != null && !m.isEmpty()) ? m : "voice";
+        }
         launchSpeech();
     }
 

@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
         root.addView(spacer(14));
 
         CheckBox cbAuto = new CheckBox(this);
-        cbAuto.setText("語音記帳／記事講完直接自動存檔（不用再按儲存）");
+        cbAuto.setText("講完直接自動存檔");
         cbAuto.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         cbAuto.setTextColor(Color.parseColor("#1F2937"));
         cbAuto.setChecked(Prefs.isAutoSave(this));
