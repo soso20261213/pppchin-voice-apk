@@ -13,6 +13,14 @@ public class VoiceWidgetProvider extends AppWidgetProvider {
         for (int widgetId : appWidgetIds) {
             RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_voice);
 
+            Intent ledgerIntent = new Intent(context, VoiceDispatchActivity.class);
+            ledgerIntent.putExtra(VoiceDispatchActivity.EXTRA_MODE, "ledger");
+            ledgerIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            PendingIntent ledgerPi = PendingIntent.getActivity(
+                    context, 100, ledgerIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            views.setOnClickPendingIntent(R.id.btn_widget_ledger, ledgerPi);
+
             Intent noteIntent = new Intent(context, VoiceDispatchActivity.class);
             noteIntent.putExtra(VoiceDispatchActivity.EXTRA_MODE, "voice");
             noteIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

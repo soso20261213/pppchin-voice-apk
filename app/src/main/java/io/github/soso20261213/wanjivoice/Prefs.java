@@ -9,15 +9,15 @@ public final class Prefs {
     private static final String KEY_APP = "target_app";
     private static final String KEY_AUTOSAVE = "auto_save";
 
-    public static final String APP_WANJI = "pppchin22";
     public static final String APP_MONEY = "pppchin11";
+    public static final String APP_WANJI = "pppchin22";
     public static final String APP_BOOK = "pppchin2";
 
     public static String getTargetApp(Context ctx) {
         SharedPreferences sp = ctx.getSharedPreferences(NAME, Context.MODE_PRIVATE);
-        String v = sp.getString(KEY_APP, APP_WANJI);
-        if (APP_MONEY.equals(v) || APP_BOOK.equals(v)) return v;
-        return APP_WANJI;
+        String v = sp.getString(KEY_APP, APP_MONEY);
+        if (APP_WANJI.equals(v) || APP_BOOK.equals(v)) return v;
+        return APP_MONEY;
     }
 
     public static void setTargetApp(Context ctx, String app) {
@@ -40,13 +40,13 @@ public final class Prefs {
     }
 
     public static String getTargetLabel(String app) {
-        if (APP_MONEY.equals(app)) return "錢用不丸";
+        if (APP_WANJI.equals(app)) return "丸記";
         if (APP_BOOK.equals(app)) return "丸天書";
-        return "丸記";
+        return "錢用不丸";
     }
 
     public static String buildUrl(Context ctx, String mode, String spokenText) {
-        String app = getTargetApp(ctx);
+        String app = "ledger".equals(mode) ? APP_MONEY : getTargetApp(ctx);
         String base = "https://soso20261213.github.io/" + app + "/";
         Uri.Builder b = Uri.parse(base).buildUpon();
         if ("search".equals(mode)) {
@@ -54,10 +54,13 @@ public final class Prefs {
             if (spokenText != null && !spokenText.trim().isEmpty()) {
                 b.appendQueryParameter("q", spokenText.trim());
             }
-        } else if ("ledger".equals(mode) && APP_MONEY.equals(app)) {
+        } else if ("ledger".equals(mode)) {
             b.appendQueryParameter("quick", "ledger");
             if (spokenText != null && !spokenText.trim().isEmpty()) {
                 b.appendQueryParameter("text", spokenText.trim());
+                if (isAutoSave(ctx)) {
+                    b.appendQueryParameter("autosave", "1");
+                }
             }
         } else {
             b.appendQueryParameter("quick", "voice");
