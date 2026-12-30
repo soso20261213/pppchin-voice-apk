@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="丸記麥克風"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+
+        <!-- 主設定與一鍵語音頁 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="丸記麥克風">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 桌面獨立圖示 1：按一下直接語音記事 -->
+        <activity
+            android:name=".VoiceNoteActivity"
+            android:exported="true"
+            android:label="🎤 語音記事"
+            android:icon="@mipmap/ic_mic_note"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 桌面獨立圖示 2：按一下直接語音查詢 -->
+        <activity
+            android:name=".VoiceSearchActivity"
+            android:exported="true"
+            android:label="🔎 語音查詢"
+            android:icon="@mipmap/ic_mic_search"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 語音收音透明橋接（給桌面小工具 Widget 與獨立圖示共用） -->
+        <activity
+            android:name=".VoiceDispatchActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- 桌面小工具 Widget：並排大按鈕（語音記事 / 語音查詢） -->
+        <receiver
+            android:name=".VoiceWidgetProvider"
+            android:exported="true"
+            android:label="丸記麥克風小工具">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/voice_widget_info" />
+        </receiver>
+
+    </application>
+</manifest>
