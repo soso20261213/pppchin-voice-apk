@@ -20,8 +20,9 @@
             android:exported="true"
             android:label="🎤 語音記事"
             android:icon="@mipmap/ic_mic_note"
-            android:launchMode="singleInstance"
+            android:launchMode="singleTop"
             android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
             android:taskAffinity="io.github.soso20261213.wanjivoice.note"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
@@ -36,8 +37,9 @@
             android:exported="true"
             android:label="🔎 語音查詢"
             android:icon="@mipmap/ic_mic_search"
-            android:launchMode="singleInstance"
+            android:launchMode="singleTop"
             android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
             android:taskAffinity="io.github.soso20261213.wanjivoice.search"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
@@ -50,8 +52,9 @@
         <activity
             android:name=".VoiceDispatchActivity"
             android:exported="true"
-            android:launchMode="singleInstance"
+            android:launchMode="singleTop"
             android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
             android:taskAffinity="io.github.soso20261213.wanjivoice.dispatch"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 

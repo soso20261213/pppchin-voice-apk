@@ -14,6 +14,8 @@ public class VoiceDispatchActivity extends Activity {
     public static final String EXTRA_MODE = "mode";
     private static final int REQ_SPEECH = 1001;
     private String mode = "voice";
+    private boolean launchedSpeech = false;
+    private boolean awaitingResult = false;
 
     protected String getFixedMode() {
         return null;
@@ -22,6 +24,10 @@ public class VoiceDispatchActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            closeCleanly();
+            return;
+        }
         handleIntent(getIntent());
     }
 
@@ -29,7 +35,22 @@ public class VoiceDispatchActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        handleIntent(intent);
+        if (!awaitingResult) {
+            handleIntent(intent);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (launchedSpeech && !awaitingResult) {
+            closeCleanly();
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        closeCleanly();
     }
 
     private void handleIntent(Intent intent) {
@@ -49,6 +70,7 @@ public class VoiceDispatchActivity extends Activity {
                 : "🎤 錢用不丸 語音記事：請開始講話…";
 
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-TW");
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "zh-TW");
@@ -56,27 +78,40 @@ public class VoiceDispatchActivity extends Activity {
         intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
 
         try {
+            launchedSpeech = true;
+            awaitingResult = true;
             startActivityForResult(intent, REQ_SPEECH);
         } catch (ActivityNotFoundException e) {
+            awaitingResult = false;
             Toast.makeText(this, "找不到手機語音辨識，改直接開啟網頁…", Toast.LENGTH_SHORT).show();
             openWeb(null);
-            finish();
+            closeCleanly();
         }
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQ_SPEECH && resultCode == RESULT_OK && data != null) {
-            ArrayList<String> list = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-            if (list != null && !list.isEmpty()) {
-                String spoken = list.get(0);
-                if (spoken != null && !spoken.trim().isEmpty()) {
-                    openWeb(spoken.trim());
+        if (requestCode == REQ_SPEECH) {
+            awaitingResult = false;
+            if (resultCode == RESULT_OK && data != null) {
+                ArrayList<String> list = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                if (list != null && !list.isEmpty()) {
+                    String spoken = list.get(0);
+                    if (spoken != null && !spoken.trim().isEmpty()) {
+                        openWeb(spoken.trim());
+                    }
                 }
             }
+            closeCleanly();
         }
-        finish();
+    }
+
+    private void closeCleanly() {
+        awaitingResult = false;
+        if (!isFinishing()) {
+            finishAndRemoveTask();
+        }
     }
 
     private void openWeb(String spoken) {
