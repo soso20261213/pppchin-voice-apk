@@ -66,8 +66,8 @@ public class VoiceDispatchActivity extends Activity {
 
     private void launchSpeech() {
         String prompt = "search".equals(mode)
-                ? "🔎 錢用不丸 語音查詢：請說關鍵字…"
-                : "🎤 錢用不丸 語音記事：請開始講話…";
+                ? "🔎 簡錢 語音查詢：請說關鍵字…"
+                : "🎤 簡錢 語音記事：請開始講話…";
 
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());

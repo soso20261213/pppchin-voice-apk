@@ -10,7 +10,7 @@
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_mic_note"
-        android:label="錢用不丸麥克風"
+        android:label="簡錢麥克風"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
 
@@ -62,7 +62,7 @@
         <receiver
             android:name=".VoiceWidgetProvider"
             android:exported="true"
-            android:label="錢用不丸麥克風小工具">
+            android:label="簡錢麥克風小工具">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
